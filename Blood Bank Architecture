@@ -1,0 +1,309 @@
+<defs>
+<linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#0a0f1e"/>
+<stop offset="100%" style="stop-color:#0d1b2a"/>
+</linearGradient>
+<linearGradient id="vpcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" style="stop-color:#0d2137;stop-opacity:0.9"/>
+<stop offset="100%" style="stop-color:#0a1a2e;stop-opacity:0.9"/>
+</linearGradient>
+<linearGradient id="pubGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" style="stop-color:#1a3a1a;stop-opacity:0.5"/>
+<stop offset="100%" style="stop-color:#0d2010;stop-opacity:0.5"/>
+</linearGradient>
+<linearGradient id="privGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" style="stop-color:#1a1a3a;stop-opacity:0.5"/>
+<stop offset="100%" style="stop-color:#0d0d2a;stop-opacity:0.5"/>
+</linearGradient>
+<filter id="glow">
+<feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+<feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="softglow">
+<feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+<feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#4a9eff"/>
+</marker>
+<marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#2ecc71"/>
+</marker>
+<marker id="arrowRed" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#ff4757"/>
+</marker>
+<marker id="arrowOrange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#f39c12"/>
+</marker>
+</defs>
+
+<!-- Background -->
+
+<rect width="1200" height="860" fill="url(#bgGrad)"/>
+
+<!-- Grid dots -->
+
+<pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+<circle cx="1" cy="1" r="0.8" fill="#ffffff" opacity="0.04"/>
+</pattern>
+<rect width="1200" height="860" fill="url(#dots)"/>
+
+<!-- ── TITLE ── -->
+
+<text x="600" y="38" text-anchor="middle" fill="#ff4757" font-size="22" font-weight="700" letter-spacing="3" filter="url(#glow)">🩸 AWS CLOUD-BASED DYNAMIC BLOOD BANK MANAGEMENT SYSTEM</text>
+<text x="600" y="58" text-anchor="middle" fill="#4a9eff" font-size="11" letter-spacing="4">INFRASTRUCTURE ARCHITECTURE DIAGRAM • US-EAST-1 (N. VIRGINIA)</text>
+<line x1="80" y1="68" x2="1120" y2="68" stroke="#ff4757" stroke-width="0.5" opacity="0.4"/>
+
+<!-- ── INTERNET / USERS ── -->
+
+<!-- Users icon -->
+
+<circle cx="600" cy="108" r="22" fill="#1a2540" stroke="#4a9eff" stroke-width="1.5"/>
+<text x="600" y="102" text-anchor="middle" fill="#4a9eff" font-size="16">👥</text>
+<text x="600" y="118" text-anchor="middle" fill="#a0c4ff" font-size="9" font-weight="600" letter-spacing="1">INTERNET USERS</text>
+
+<!-- Arrow down from users -->
+
+<line x1="600" y1="131" x2="600" y2="152" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowBlue)"/>
+
+<!-- ── ROUTE 53 ── -->
+
+<rect x="540" y="153" width="120" height="44" rx="8" fill="#1a2a1a" stroke="#2ecc71" stroke-width="1.5"/>
+<text x="600" y="171" text-anchor="middle" fill="#2ecc71" font-size="18">🛣️</text>
+<text x="600" y="188" text-anchor="middle" fill="#a8f0c0" font-size="9" font-weight="700" letter-spacing="1">AMAZON ROUTE 53</text>
+<text x="600" y="198" text-anchor="middle" fill="#6a9a7a" font-size="8">DNS Management</text>
+
+<!-- Arrow from Route 53 down -->
+
+<line x1="600" y1="197" x2="600" y2="218" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowBlue)"/>
+
+<!-- ── AWS CLOUD BOUNDARY ── -->
+
+<rect x="55" y="220" width="1090" height="600" rx="16" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.5"/>
+<rect x="66" y="210" width="110" height="18" rx="4" fill="#0a0f1e"/>
+<text x="72" y="223" fill="#4a9eff" font-size="11" font-weight="700" letter-spacing="2">☁ AWS CLOUD</text>
+
+<!-- ── CLOUDTRAIL (top right outside VPC) ── -->
+
+<rect x="980" y="228" width="130" height="44" rx="8" fill="#1a1a2a" stroke="#9b59b6" stroke-width="1.5"/>
+<text x="1045" y="246" text-anchor="middle" fill="#9b59b6" font-size="18">📋</text>
+<text x="1045" y="261" text-anchor="middle" fill="#c8a8f0" font-size="9" font-weight="700" letter-spacing="1">AWS CLOUDTRAIL</text>
+<text x="1045" y="271" text-anchor="middle" fill="#7a6a9a" font-size="8">Audit Logging</text>
+
+<!-- ── IAM (top left outside VPC) ── -->
+
+<rect x="90" y="228" width="130" height="44" rx="8" fill="#2a1a1a" stroke="#ff4757" stroke-width="1.5"/>
+<text x="155" y="246" text-anchor="middle" fill="#ff4757" font-size="18">🔐</text>
+<text x="155" y="261" text-anchor="middle" fill="#ffa0a8" font-size="9" font-weight="700" letter-spacing="1">AWS IAM</text>
+<text x="155" y="271" text-anchor="middle" fill="#9a6a6a" font-size="8">Roles &amp; Policies</text>
+
+<!-- ── VPC BOUNDARY ── -->
+
+<rect x="75" y="282" width="1050" height="526" rx="12" fill="url(#vpcGrad)" stroke="#3a6a9a" stroke-width="1.5" stroke-dasharray="6,3"/>
+<rect x="86" y="272" width="160" height="18" rx="4" fill="#0a0f1e"/>
+<text x="92" y="285" fill="#3a9aff" font-size="11" font-weight="700" letter-spacing="2">🌐 VPC — 10.0.0.0/16</text>
+
+<!-- ── INTERNET GATEWAY ── -->
+
+<rect x="490" y="292" width="220" height="44" rx="8" fill="#1a2535" stroke="#4a9eff" stroke-width="2"/>
+<text x="600" y="310" text-anchor="middle" fill="#4a9eff" font-size="18">🌐</text>
+<text x="600" y="327" text-anchor="middle" fill="#a0c4ff" font-size="10" font-weight="700" letter-spacing="1">INTERNET GATEWAY</text>
+<text x="600" y="337" text-anchor="middle" fill="#5a7a9a" font-size="8">Entry Point to VPC</text>
+
+<!-- Arrow from IGW down -->
+
+<line x1="600" y1="337" x2="600" y2="356" stroke="#4a9eff" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+<!-- ── APPLICATION LOAD BALANCER ── -->
+
+<rect x="460" y="357" width="280" height="44" rx="8" fill="#1a2535" stroke="#f39c12" stroke-width="2"/>
+<text x="600" y="375" text-anchor="middle" fill="#f39c12" font-size="18">⚖️</text>
+<text x="600" y="392" text-anchor="middle" fill="#f0c870" font-size="10" font-weight="700" letter-spacing="1">APPLICATION LOAD BALANCER</text>
+<text x="600" y="402" text-anchor="middle" fill="#9a7a3a" font-size="8">Distributes Traffic Across EC2 Instances</text>
+
+<!-- Arrow from ALB left to public subnet -->
+
+<line x1="460" y1="379" x2="390" y2="379" stroke="#f39c12" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+<!-- Arrow from ALB right to public subnet -->
+<line x1="740" y1="379" x2="820" y2="379" stroke="#f39c12" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+
+<!-- ── PUBLIC SUBNET LEFT ── -->
+
+<rect x="90" y="420" width="460" height="180" rx="10" fill="url(#pubGrad)" stroke="#2ecc71" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="100" y="436" fill="#2ecc71" font-size="9" font-weight="700" letter-spacing="2">🟢 PUBLIC SUBNET — AZ us-east-1a</text>
+
+<!-- NAT Gateway Left -->
+
+<rect x="106" y="445" width="130" height="60" rx="8" fill="#0d2010" stroke="#2ecc71" stroke-width="1.5"/>
+<text x="171" y="463" text-anchor="middle" fill="#2ecc71" font-size="20">🔀</text>
+<text x="171" y="480" text-anchor="middle" fill="#a0e0b0" font-size="9" font-weight="700">NAT GATEWAY</text>
+<text x="171" y="492" text-anchor="middle" fill="#5a8a6a" font-size="8">Outbound Internet</text>
+<text x="171" y="502" text-anchor="middle" fill="#5a8a6a" font-size="8">for Private Subnet</text>
+
+<!-- EC2 Left -->
+
+<rect x="276" y="445" width="250" height="60" rx="8" fill="#1a2a10" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="401" y="463" text-anchor="middle" fill="#ff9f43" font-size="20">🖥️</text>
+<text x="401" y="480" text-anchor="middle" fill="#ffd0a0" font-size="9" font-weight="700">AMAZON EC2</text>
+<text x="401" y="492" text-anchor="middle" fill="#9a7a5a" font-size="8">BloodBank-WebServer</text>
+<text x="401" y="502" text-anchor="middle" fill="#9a7a5a" font-size="8">Apache • PHP 8.5 • Amazon Linux 2023</text>
+
+<!-- Security Group Left -->
+
+<rect x="106" y="525" width="420" height="30" rx="6" fill="#0a1a0a" stroke="#ff4757" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="316" y="543" text-anchor="middle" fill="#ff6a7a" font-size="8" font-weight="600">🛡️ SECURITY GROUP: Port 80 (HTTP) • Port 22 (SSH) — Source: 0.0.0.0/0</text>
+
+<!-- Auto Scaling Left label -->
+
+<rect x="106" y="562" width="420" height="24" rx="6" fill="#0a150a" stroke="#2ecc71" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="316" y="578" text-anchor="middle" fill="#6ae08a" font-size="8" font-weight="600">⚡ AUTO SCALING GROUP — Min: 1 Desired: 1 Max: 4</text>
+
+<!-- ── PUBLIC SUBNET RIGHT ── -->
+
+<rect x="650" y="420" width="460" height="180" rx="10" fill="url(#pubGrad)" stroke="#2ecc71" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="660" y="436" fill="#2ecc71" font-size="9" font-weight="700" letter-spacing="2">🟢 PUBLIC SUBNET — AZ us-east-1b</text>
+
+<!-- EC2 Right -->
+
+<rect x="666" y="445" width="250" height="60" rx="8" fill="#1a2a10" stroke="#ff9f43" stroke-width="1.5"/>
+<text x="791" y="463" text-anchor="middle" fill="#ff9f43" font-size="20">🖥️</text>
+<text x="791" y="480" text-anchor="middle" fill="#ffd0a0" font-size="9" font-weight="700">AMAZON EC2</text>
+<text x="791" y="492" text-anchor="middle" fill="#9a7a5a" font-size="8">BloodBank-WebServer (Replica)</text>
+<text x="791" y="502" text-anchor="middle" fill="#9a7a5a" font-size="8">Apache • PHP 8.5 • Amazon Linux 2023</text>
+
+<!-- NAT Gateway Right -->
+
+<rect x="956" y="445" width="130" height="60" rx="8" fill="#0d2010" stroke="#2ecc71" stroke-width="1.5"/>
+<text x="1021" y="463" text-anchor="middle" fill="#2ecc71" font-size="20">🔀</text>
+<text x="1021" y="480" text-anchor="middle" fill="#a0e0b0" font-size="9" font-weight="700">NAT GATEWAY</text>
+<text x="1021" y="492" text-anchor="middle" fill="#5a8a6a" font-size="8">Outbound Internet</text>
+<text x="1021" y="502" text-anchor="middle" fill="#5a8a6a" font-size="8">for Private Subnet</text>
+
+<!-- Security Group Right -->
+
+<rect x="666" y="525" width="420" height="30" rx="6" fill="#0a1a0a" stroke="#ff4757" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="876" y="543" text-anchor="middle" fill="#ff6a7a" font-size="8" font-weight="600">🛡️ SECURITY GROUP: Port 80 (HTTP) • Port 22 (SSH) — Source: 0.0.0.0/0</text>
+
+<!-- Auto Scaling Right label -->
+
+<rect x="666" y="562" width="420" height="24" rx="6" fill="#0a150a" stroke="#2ecc71" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="876" y="578" text-anchor="middle" fill="#6ae08a" font-size="8" font-weight="600">⚡ AUTO SCALING GROUP — Min: 1 Desired: 1 Max: 4</text>
+
+<!-- ── PRIVATE SUBNET LEFT ── -->
+
+<rect x="90" y="616" width="460" height="168" rx="10" fill="url(#privGrad)" stroke="#4a9eff" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="100" y="632" fill="#4a9eff" font-size="9" font-weight="700" letter-spacing="2">🔵 PRIVATE SUBNET — AZ us-east-1a</text>
+
+<!-- RDS Primary -->
+
+<rect x="106" y="644" width="420" height="70" rx="8" fill="#0d1535" stroke="#4a9eff" stroke-width="1.5"/>
+<text x="316" y="664" text-anchor="middle" fill="#4a9eff" font-size="20">🗄️</text>
+<text x="316" y="682" text-anchor="middle" fill="#a0c4ff" font-size="10" font-weight="700">AMAZON RDS — MySQL 8.0</text>
+<text x="316" y="696" text-anchor="middle" fill="#5a7aaa" font-size="8">bloodbankdb • DB Instance: db.t3.micro</text>
+<text x="316" y="708" text-anchor="middle" fill="#5a7aaa" font-size="8">Database: BloodBank_DB • 6 Tables • Port: 3306</text>
+
+<!-- RDS Security Group -->
+
+<rect x="106" y="722" width="420" height="24" rx="6" fill="#0a0a1a" stroke="#ff4757" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="316" y="738" text-anchor="middle" fill="#ff6a7a" font-size="8" font-weight="600">🛡️ SECURITY GROUP: BloodBank-DBSG • Port 3306 (MySQL) — Source: EC2 SG</text>
+
+<!-- ── PRIVATE SUBNET RIGHT ── -->
+
+<rect x="650" y="616" width="460" height="168" rx="10" fill="url(#privGrad)" stroke="#4a9eff" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="660" y="632" fill="#4a9eff" font-size="9" font-weight="700" letter-spacing="2">🔵 PRIVATE SUBNET — AZ us-east-1b</text>
+
+<!-- RDS Replica -->
+
+<rect x="666" y="644" width="420" height="70" rx="8" fill="#0d1535" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="876" y="664" text-anchor="middle" fill="#9b59b6" font-size="20">🗄️</text>
+<text x="876" y="682" text-anchor="middle" fill="#c8a8f0" font-size="10" font-weight="700">AMAZON RDS — Read Replica</text>
+<text x="876" y="696" text-anchor="middle" fill="#7a6aaa" font-size="8">Multi-AZ Standby • Automatic Failover</text>
+<text x="876" y="708" text-anchor="middle" fill="#7a6aaa" font-size="8">High Availability • Disaster Recovery</text>
+
+<!-- RDS Replica SG -->
+
+<rect x="666" y="722" width="420" height="24" rx="6" fill="#0a0a1a" stroke="#9b59b6" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="876" y="738" text-anchor="middle" fill="#c8a8f0" font-size="8" font-weight="600">🛡️ SECURITY GROUP: BloodBank-DBSG • Synced from Primary RDS</text>
+
+<!-- ── S3 BUCKET (outside VPC bottom) ── -->
+
+<rect x="90" y="756" width="200" height="50" rx="8" fill="#1a1a0d" stroke="#f39c12" stroke-width="1.5"/>
+<text x="190" y="776" text-anchor="middle" fill="#f39c12" font-size="18">🪣</text>
+<text x="190" y="793" text-anchor="middle" fill="#f0c870" font-size="9" font-weight="700">AMAZON S3</text>
+<text x="190" y="803" text-anchor="middle" fill="#9a8a4a" font-size="8">bloodbank-deen • PHP File Storage</text>
+
+<!-- ── CLOUDWATCH (outside VPC bottom right) ── -->
+
+<rect x="910" y="756" width="200" height="50" rx="8" fill="#1a0d1a" stroke="#e91e8c" stroke-width="1.5"/>
+<text x="1010" y="776" text-anchor="middle" fill="#e91e8c" font-size="18">📊</text>
+<text x="1010" y="793" text-anchor="middle" fill="#f0a0d0" font-size="9" font-weight="700">AMAZON CLOUDWATCH</text>
+<text x="1010" y="803" text-anchor="middle" fill="#9a5a8a" font-size="8">Monitoring &amp; Alerts</text>
+
+<!-- ── SNAPSHOT (outside bottom center) ── -->
+
+<rect x="480" y="756" width="240" height="50" rx="8" fill="#1a1535" stroke="#00bcd4" stroke-width="1.5"/>
+<text x="600" y="776" text-anchor="middle" fill="#00bcd4" font-size="18">💾</text>
+<text x="600" y="793" text-anchor="middle" fill="#a0e8f0" font-size="9" font-weight="700">RDS SNAPSHOT BACKUP</text>
+<text x="600" y="803" text-anchor="middle" fill="#5a8a9a" font-size="8">bloodbankdb-snapshot • CP-9 Compliance • MySQL 8.0.41</text>
+
+<!-- ── FLOW ARROWS ── -->
+
+<!-- Users → Route 53 already drawn -->
+
+<!-- EC2 Left ↔ RDS Primary -->
+
+<line x1="316" y1="505" x2="316" y2="644" stroke="#4a9eff" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+<!-- EC2 Right ↔ RDS Primary (cross) -->
+
+<line x1="791" y1="505" x2="791" y2="616" stroke="#4a9eff" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.6"/>
+<line x1="791" y1="644" x2="791" y2="616" stroke="#4a9eff" stroke-width="1.2" marker-end="url(#arrowBlue)" opacity="0.6"/>
+
+<!-- RDS Primary → RDS Replica -->
+
+<line x1="526" y1="679" x2="666" y2="679" stroke="#9b59b6" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowBlue)"/>
+<text x="596" y="674" text-anchor="middle" fill="#9b59b6" font-size="7">REPLICATION</text>
+
+<!-- S3 → EC2 Left -->
+
+<line x1="190" y1="756" x2="190" y2="575" stroke="#f39c12" stroke-width="1.2" stroke-dasharray="4,2" opacity="0.7"/>
+<line x1="190" y1="505" x2="190" y2="575" stroke="#f39c12" stroke-width="1.2" marker-end="url(#arrowOrange)" opacity="0.7"/>
+
+<!-- CloudWatch → EC2 -->
+
+<line x1="1010" y1="756" x2="1010" y2="590" stroke="#e91e8c" stroke-width="1.2" stroke-dasharray="4,2" opacity="0.6"/>
+
+<!-- RDS → Snapshot -->
+
+<line x1="316" y1="756" x2="480" y2="781" stroke="#00bcd4" stroke-width="1.2" stroke-dasharray="4,2" opacity="0.7" marker-end="url(#arrowBlue)"/>
+
+<!-- IAM → EC2 -->
+
+<line x1="220" y1="250" x2="320" y2="282" stroke="#ff4757" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+
+<!-- CloudTrail monitor line -->
+
+<line x1="980" y1="250" x2="880" y2="282" stroke="#9b59b6" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+
+<!-- ── LEGEND ── -->
+
+<rect x="75" y="818" width="1050" height="30" rx="6" fill="#0a0f1e" stroke="#2a3a4a" stroke-width="1"/>
+<text x="100" y="837" fill="#4a9eff" font-size="9" font-weight="700">LEGEND:</text>
+<rect x="150" y="826" width="12" height="2" fill="#2ecc71"/>
+<text x="166" y="837" fill="#a0c0a0" font-size="8">Public Subnet</text>
+<rect x="240" y="826" width="12" height="2" fill="#4a9eff"/>
+<text x="256" y="837" fill="#a0b0c0" font-size="8">Private Subnet</text>
+<rect x="330" y="826" width="12" height="2" fill="#ff4757"/>
+<text x="346" y="837" fill="#ffa0a8" font-size="8">Security Group</text>
+<rect x="420" y="826" width="12" height="2" fill="#f39c12"/>
+<text x="436" y="837" fill="#f0c870" font-size="8">S3 / ALB</text>
+<rect x="490" y="826" width="12" height="2" fill="#9b59b6"/>
+<text x="506" y="837" fill="#c8a8f0" font-size="8">RDS Replica / CloudTrail</text>
+<rect x="640" y="826" width="12" height="2" fill="#00bcd4"/>
+<text x="656" y="837" fill="#a0e8f0" font-size="8">Snapshot Backup</text>
+<rect x="750" y="826" width="12" height="2" fill="#e91e8c"/>
+<text x="766" y="837" fill="#f0a0d0" font-size="8">CloudWatch</text>
+
+<text x="900" y="837" fill="#3a5a7a" font-size="8">Built by: Sarafadeen Yusuf • github.com/driveelevation-sudo/bloodbank2</text>
+
+</svg>
